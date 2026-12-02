@@ -24,14 +24,14 @@ public class TimerUtilsInitializer implements Serializable {
 	private TimeoutExample timeoutExample;
 	
 	@Inject
-	private TimerCheckService todoCheckerService;
+	private TimerCheckService timerCheckService;
 	
 	
 	public void handle(@Observes @Initialized(ApplicationScoped.class) Object event) {
 		
 		TimerUtils.setTimeoutExample(timeoutExample);
-		logger.info("******todoCheckerService.isFirstExecutionStarted():" + todoCheckerService.isFirstExecutionStarted());
-		TimerUtils.setTodoCheckerService(todoCheckerService);
+		logger.info("******timerCheckService.isFirstExecutionStarted():" + timerCheckService.isFirstExecutionStarted());
+		TimerUtils.setTodoCheckerService(timerCheckService);
 		
 	}
 
