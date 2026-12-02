@@ -31,7 +31,7 @@ public class TimerUtilsInitializer implements Serializable {
 		
 		TimerUtils.setTimeoutExample(timeoutExample);
 		logger.info("******timerCheckService.isFirstExecutionStarted():" + timerCheckService.isFirstExecutionStarted());
-		TimerUtils.setTodoCheckerService(timerCheckService);
+		TimerUtils.setTimerCheckerService(timerCheckService);
 		
 	}
 

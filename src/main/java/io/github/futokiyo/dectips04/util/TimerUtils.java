@@ -10,8 +10,8 @@ public class TimerUtils {
 	
 	private static TimeoutExample toExample;
 	
-	public static void setTodoCheckerService(TimerCheckService todoCheckerService) {
-		tcs = todoCheckerService;
+	public static void setTimerCheckerService(TimerCheckService timerCheckerService) {
+		tcs = timerCheckerService;
 	}
 	
 	public static void setTimeoutExample(TimeoutExample timeoutExample) {
