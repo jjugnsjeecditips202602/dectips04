@@ -1,17 +1,18 @@
 package io.github.futokiyo.dectips04.util;
 
+import java.util.function.Supplier;
+
 import io.github.futokiyo.dectips04.ejb.timer.TimeoutExample;
-import io.github.futokiyo.dectips04.service.TimerCheckService;
 
 public class TimerUtils {
 
 	
-	private static TimerCheckService tcs;
+	private static Supplier<String> tcsCallerFn;
 	
 	private static TimeoutExample toExample;
 	
-	public static void setTimerCheckerService(TimerCheckService timerCheckerService) {
-		tcs = timerCheckerService;
+	public static void setTimeCheckServiceCallerFn(Supplier<String> timerCheckerServiceCallerFn) {
+		tcsCallerFn = timerCheckerServiceCallerFn;
 	}
 	
 	public static void setTimeoutExample(TimeoutExample timeoutExample) {
@@ -23,8 +24,8 @@ public class TimerUtils {
 	}
 	
 	public static String makeNoSense() {
-		if(tcs!=null) {
-			return tcs.makeNoSense();
+		if(tcsCallerFn!=null) {
+			return tcsCallerFn.get();
 		}
 		return null;
 	}

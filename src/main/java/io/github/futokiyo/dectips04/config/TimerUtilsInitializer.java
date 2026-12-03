@@ -30,8 +30,14 @@ public class TimerUtilsInitializer implements Serializable {
 	public void handle(@Observes @Initialized(ApplicationScoped.class) Object event) {
 		
 		TimerUtils.setTimeoutExample(timeoutExample);
-		logger.info("******timerCheckService.isFirstExecutionStarted():" + timerCheckService.isFirstExecutionStarted());
-		TimerUtils.setTimerCheckerService(timerCheckService);
+		//logger.info("******timerCheckService.isFirstExecutionStarted():" + timerCheckService.isFirstExecutionStarted());
+		TimerUtils.setTimeCheckServiceCallerFn(() -> {
+			if(!timeoutExample.isFirstExecutionStarted()) {
+				return "The initial execution of the EJB timer has not yet begun (initialization is delayed).";
+			}
+			
+			return timerCheckService.makeNoSense();
+		});
 		
 	}
 
